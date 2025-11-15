@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  /* Brand palette */
+  --color-success-500: #4bfa6e; /* green */
+  --color-success-600: #35e65a;
+  --color-success-700: #22c34a;
+
+  --color-warm-500: #624828; /* brown */
+  --color-warm-600: #4f3a20;
+  --color-warm-700: #3e2d19;
+
+  --color-sun-500: #f7de4f; /* yellow */
+  --color-sun-600: #e8cf3f;
+  --color-sun-700: #d2b92c;
+
+  /* Convenience aliases used in utilities */
+  --color-primary-500: var(--color-success-500);
+  --color-primary-600: var(--color-success-600);
+  --color-primary-700: var(--color-success-700);
+  --color-accent-500: var(--color-warm-500);
+  --color-accent-600: var(--color-warm-600);
+  --color-accent-700: var(--color-warm-700);
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply text-[color:var(--color-warm-700)] antialiased; background: linear-gradient(180deg, #fafafa 0%, #f9fbff 30%, #fefdf7 100%); }
+}
+
+@layer components {
+  .card { @apply rounded-2xl bg-white/70 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.08)] ring-1 ring-black/5; }
+  .btn { @apply inline-flex items-center justify-center rounded-lg px-4 py-2.5 font-medium transition shadow-md; }
+  .btn-primary { @apply text-white; background: #18b842; box-shadow: 0 6px 20px rgba(24,184,66,0.28); }
+  .btn-primary:hover { background: #129a36; }
+  .btn-disabled { @apply cursor-not-allowed opacity-60; background: #d1d5db; color: #6b7280; }
+  .btn-yellow { background: var(--color-sun-500); color: var(--color-warm-700); box-shadow: 0 6px 20px rgba(247,222,79,0.28); }
+  .btn-yellow:hover { background: var(--color-sun-600); }
+  .input { @apply w-full rounded-lg bg-white/80 backdrop-blur px-3 py-2 focus:outline-none focus:ring-2; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 1px 0 0 rgba(0,0,0,0.02); }
+  .input:focus { outline: none; box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-success-500) 16%, transparent); border-color: color-mix(in oklab, var(--color-success-500) 40%, #e5e7eb); }
+  .muted { @apply text-sm text-gray-500; }
+}
+
+@layer utilities {
+  .glass { @apply bg-white/80 backdrop-blur; }
+}
